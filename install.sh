@@ -4,7 +4,10 @@ set -u
 set -o pipefail
 set -x
 
-DB_PASS=adbpassword
+if [ -z "${DB_PASS:-}" ]; then
+  echo "Error: Environment variable DB_PASS is not set"
+  exit 1
+fi
 
 
 apt update 
