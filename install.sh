@@ -30,23 +30,20 @@ apt-get install apache2 apache2-utils -y
 cd /etc/apache2/sites-available
 
 cat << EOF > nextcloud.conf
-Alias /nextcloud "/var/www/nextcloud/"
+<VirtualHost *:80>
+  DocumentRoot /var/www/nextcloud/
+  ServerName  172.16.20.27
 
-<Directory /var/www/nextcloud/>
-  Require all granted
-  AllowOverride All
-  Options FollowSymLinks MultiViews
+  <Directory /var/www/nextcloud/>
+    Require all granted
+    AllowOverride All
+    Options FollowSymLinks MultiViews
 
-  <IfModule mod_dav.c>
-    Dav off
-  </IfModule>
-</Directory>
-
-ProxyFCGIBackendType FPM
-
-<FilesMatch remote.php>
-  SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=\$1
-</FilesMatch>
+    <IfModule mod_dav.c>
+      Dav off
+    </IfModule>
+  </Directory>
+</VirtualHost>
 
 <FilesMatch \.php$>
     SetHandler "proxy:unix:/run/php/php8.3-fpm.sock|fcgi://localhost"
