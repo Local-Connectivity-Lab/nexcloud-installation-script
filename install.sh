@@ -14,7 +14,7 @@ fi
 apt update 
 apt upgrade
 
-apt install wget unzip imagemagick php8.3 php8.3-{fpm,cli,curl,gd,mbstring,xml,zip,bz2,intl,bcmath,gmp,imagick,mysql} -y
+apt install wget unzip imagemagick ffmpeg php8.3 php8.3-{fpm,cli,curl,gd,mbstring,xml,zip,bz2,intl,bcmath,gmp,imagick,mysql} -y
 
 # Install this for ldap support, if not desired, feel free to comment this out
 apt install php8.3-ldap
@@ -51,16 +51,13 @@ a2enmod proxy_fcgi setenvif
 a2enmod rewrite headers env dir mime
 
 
-
-
-
-apt-get install mariadb-server mariadb-client -y
-
-apt-get install redis-server php-redis -y
+apt install redis-server php-redis -y
 phpenmod redis
 systemctl restart apache2
 systemctl restart php8.3-fpm
 
+
+apt install mariadb-server mariadb-client -y
 
 mysql -e "CREATE DATABASE nextcloud;"
 mysql -e "CREATE USER 'nextcloud'@'localhost' IDENTIFIED BY '$DB_PASS';"
@@ -73,8 +70,3 @@ wget https://download.nextcloud.com/server/releases/latest.zip
 unzip latest.zip
 chown -R www-data:www-data /var/www/nextcloud
 chmod -R 755 /var/www/nextcloud
-
-
-apt-get install ffmpeg -y
-
-echo "Nextcloud installation has been completed successfully!"
