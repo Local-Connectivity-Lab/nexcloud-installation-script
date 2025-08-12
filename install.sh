@@ -14,7 +14,7 @@ fi
 apt update 
 apt upgrade
 
-apt install unzip imagemagick php8.3 php8.3-{fpm,cli,curl,gd,mbstring,xml,zip,bz2,intl,bcmath,gmp,imagick,mysql} -y
+apt install wget unzip imagemagick php8.3 php8.3-{fpm,cli,curl,gd,mbstring,xml,zip,bz2,intl,bcmath,gmp,imagick,mysql} -y
 
 # Install this for ldap support, if not desired, feel free to comment this out
 apt install php8.3-ldap
