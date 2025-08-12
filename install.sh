@@ -1,3 +1,4 @@
+# I ran this successfully on debian
 
 set -e
 set -u
@@ -13,19 +14,13 @@ fi
 apt update 
 apt upgrade
 
+apt install unzip imagemagick php8.3 php8.3-{fpm,cli,curl,gd,mbstring,xml,zip,bz2,intl,bcmath,gmp,imagick,mysql} -y
 
-
-apt-get install apt-transport-https lsb-release ca-certificates wget -y
-wget -O /etc/apt/trusted.gpg.d/php.gpg https://packages.sury.org/php/apt.gpg 
-sh -c 'echo "deb https://packages.sury.org/php/ $(lsb_release -sc) main" > /etc/apt/sources.list.d/php.list'
-apt-get update
-apt-get install unzip imagemagick php8.3 php8.3-{fpm,cli,curl,gd,mbstring,xml,zip,bz2,intl,bcmath,gmp,imagick,mysql} -y
+# Install this for ldap support, if not desired, feel free to comment this out
+apt install php8.3-ldap
         
 
-
-
 apt-get install apache2 apache2-utils -y
-
 
 cd /etc/apache2/sites-available
 
