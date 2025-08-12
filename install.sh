@@ -10,6 +10,12 @@ if [ -z "${DB_PASS:-}" ]; then
   exit 1
 fi
 
+# Set private IP to tell apache where it is listening or else a reverse proxy wont work
+if [ -z "${PRIVATE_IP:-}" ]; then
+  echo "Error: Environment variable PRIVATE_IP is not set"
+  exit 1
+fi
+
 
 apt update 
 apt upgrade
@@ -27,7 +33,7 @@ cd /etc/apache2/sites-available
 cat << EOF > nextcloud.conf
 <VirtualHost *:80>
   DocumentRoot /var/www/nextcloud/
-  ServerName  172.16.20.27
+  ServerName  $PRIVATE_IP
 
   <Directory /var/www/nextcloud/>
     Require all granted
